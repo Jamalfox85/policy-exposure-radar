@@ -1,0 +1,22 @@
+version: "2"
+
+linters:
+  # Keeps the standard set (errcheck, govet, ineffassign, staticcheck, unused)
+  # and adds linters that matter for the EDGAR / Congress.gov HTTP clients.
+  default: standard
+  enable:
+    - bodyclose # unclosed HTTP response bodies leak connections
+    - noctx # HTTP requests without a context can't be timed out or cancelled
+    - errorlint # wrapped errors compared with == instead of errors.Is/As
+  settings:
+    bodyclose:
+      check-consumption: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/Jamalfox85/policy-exposure-radar

@@ -1,0 +1,106 @@
+version: '3'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  # ---------- setup ----------
+  setup:
+    desc: Install dependencies for every part of the repo
+    cmds:
+      - go mod download
+      - cd pipeline && uv sync
+      - cd web && npm ci
+
+  # ---------- Go ----------
+  go:fmt:
+    desc: Format Go code (rewrites files)
+    cmds:
+      - golangci-lint fmt
+
+  go:lint:
+    desc: Verify config, lint, check formatting and type check (Go)
+    preconditions:
+      - sh: command -v golangci-lint
+        msg: "golangci-lint not installed (brew install golangci-lint)"
+    cmds:
+      - golangci-lint config verify
+      - golangci-lint run
+      - go build ./...
+
+  go:test:
+    desc: Run Go tests with the race detector
+    cmds:
+      - go test -race ./...
+
+  # ---------- Python ----------
+  py:fmt:
+    desc: Format Python code (rewrites files)
+    dir: pipeline
+    cmds:
+      - uv run ruff format
+
+  py:lint:
+    desc: Format check, lint and type check (Python)
+    dir: pipeline
+    cmds:
+      - uv run ruff format --check
+      - uv run ruff check
+      - uv run mypy src tests
+
+  py:test:
+    desc: Run Python tests
+    dir: pipeline
+    cmds:
+      - uv run pytest
+
+  # ---------- Web ----------
+  web:fmt:
+    desc: Format web code (rewrites files)
+    dir: web
+    cmds:
+      - npm run format
+
+  web:lint:
+    desc: Format check, lint and type check (web)
+    dir: web
+    cmds:
+      - npm run format:check
+      - npm run lint
+      - npm run typecheck
+
+  web:test:
+    desc: Run web tests
+    dir: web
+    cmds:
+      - npm run test
+
+  # ---------- Aggregates ----------
+  fmt:
+    desc: Format everything (rewrites files)
+    cmds:
+      - task: go:fmt
+      - task: py:fmt
+      - task: web:fmt
+
+  lint:
+    desc: Lint, format check and type check everything
+    cmds:
+      - task: go:lint
+      - task: py:lint
+      - task: web:lint
+
+  test:
+    desc: Run every test suite
+    cmds:
+      - task: go:test
+      - task: py:test
+      - task: web:test
+
+  check:
+    desc: Everything CI runs. Lint + test across the repo
+    cmds:
+      - task: lint
+      - task: test
