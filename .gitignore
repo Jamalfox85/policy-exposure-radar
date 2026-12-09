@@ -21,6 +21,9 @@ bin/
 # Task
 .task/
 
+# Downloaded source data (rebuildable)
+.cache/
+
 # OS / editor
 .DS_Store
 .idea/

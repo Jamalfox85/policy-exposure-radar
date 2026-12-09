@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "adr": "docs/adr/0002-v1-scope.md",
+  "congress": 119,
+  "bill_types": ["hr", "s", "hjres", "sjres", "hres", "sres", "hconres", "sconres"],
+  "policy_areas": ["Science, Technology, Communications"],
+  "subject_terms": [
+    "Advanced technology and technological innovations",
+    "Broadcasting, cable, digital technologies",
+    "Competition and antitrust",
+    "Computer security and identity theft",
+    "Computers and information technology",
+    "Data collection, sharing, protection",
+    "Internet, web applications, social media",
+    "Radio spectrum allocation",
+    "Right of privacy",
+    "Telephone and wireless communication"
+  ]
+}

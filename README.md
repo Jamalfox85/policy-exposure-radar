@@ -9,8 +9,10 @@ filing (10-K) that discusses the same subject.
 > what companies disclose in their public filings. It does not predict stock
 > prices or recommend any trade.
 
-**Status:** early development (Phase 0: foundations). Scope for v1 is
-technology companies and current-Congress technology bills.
+**Status:** early development (Phase 0: foundations). Scope for v1 is 30
+large-cap technology companies and 1,299 technology-related bills from the
+119th Congress. See [ADR 0002](docs/adr/0002-v1-scope.md) and
+[`scope/`](scope/).
 
 ## How it works
 
@@ -40,6 +42,7 @@ How the Go and Python sides divide the work and communicate is described in
 | `finetune/` | Python | Fine-tuning experiments |
 | `web/` | TypeScript | React app |
 | `infra/` | Terraform | AWS infrastructure |
+| `scope/` | JSON | v1 company universe and bill scope |
 | `docs/adr/` | Markdown | Architecture decision records |
 
 ## Development

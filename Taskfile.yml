@@ -77,6 +77,18 @@ tasks:
     cmds:
       - npm run test
 
+  # ---------- Scope (ADR 0002) ----------
+  scope:bills:
+    desc: Rebuild the in-scope bill snapshot from govinfo bulk data (scope/bills-<congress>.json)
+    cmds:
+      - go run ./ingest/cmd/scope bills {{.CLI_ARGS}}
+
+  scope:companies:
+    desc: Check the company universe (scope/companies.json) against live EDGAR data
+    dotenv: ['.env']
+    cmds:
+      - go run ./ingest/cmd/scope companies {{.CLI_ARGS}}
+
   # ---------- Aggregates ----------
   fmt:
     desc: Format everything (rewrites files)
